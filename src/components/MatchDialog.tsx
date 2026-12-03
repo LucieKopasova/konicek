@@ -27,6 +27,7 @@ export function MatchDialog({ horse, onClose }: MatchDialogProps) {
     <dialog
       ref={dialogRef}
       aria-labelledby="match-title"
+      aria-describedby="match-description"
       onClose={onClose}
       onClick={(event) => {
         // A click on the backdrop lands on the dialog element itself.
@@ -56,7 +57,7 @@ export function MatchDialog({ horse, onClose }: MatchDialogProps) {
             </span>
           </div>
 
-          <p className="text-lg font-bold text-ink-700">
+          <p id="match-description" className="text-lg font-bold text-ink-700">
             Ty a {horse.name} se máte rádi.
           </p>
 
@@ -71,8 +72,12 @@ export function MatchDialog({ horse, onClose }: MatchDialogProps) {
             role="status"
             className="-mt-2 min-h-5 text-sm font-bold text-ink-500"
           >
-            {chatTeased &&
-              `${horse.name} si zrovna dává seno. Chat přicválá v příští verzi 🥕`}
+            {chatTeased && (
+              <>
+                {horse.name} si zrovna dává seno. Chat přicválá v příští verzi{" "}
+                <span aria-hidden="true">🥕</span>
+              </>
+            )}
           </p>
 
           <button

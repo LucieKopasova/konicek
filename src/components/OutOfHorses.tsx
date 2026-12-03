@@ -26,8 +26,9 @@ export function OutOfHorses({ matchCount, onRestart }: OutOfHorsesProps) {
       </p>
       <p className="font-bold text-ink-700">
         {matchCount > 0
-          ? `Odnášíš si ${formatMatchCount(matchCount)}. Slušná sklizeň! 💘`
-          : "Tentokrát bez shody. Nevěš hlavu, i kůň občas zakopne. 🥕"}
+          ? `Odnášíš si ${formatMatchCount(matchCount)}. Slušná sklizeň! `
+          : "Tentokrát bez shody. Nevěš hlavu, i kůň občas zakopne. "}
+        <span aria-hidden="true">{matchCount > 0 ? "💘" : "🥕"}</span>
       </p>
       <button
         type="button"

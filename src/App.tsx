@@ -65,6 +65,19 @@ export default function App() {
     }
   }, [horse]);
 
+  // After the match dialog closes, send focus back to the deck. This runs after
+  // MatchDialog's own effect closed the <dialog>, which would otherwise restore
+  // focus to <body> when the dialog opened after a drag or an arrow key.
+  const dialogWasOpen = useRef(false);
+  useEffect(() => {
+    if (matchedHorse) {
+      dialogWasOpen.current = true;
+    } else if (dialogWasOpen.current) {
+      dialogWasOpen.current = false;
+      likeButtonRef.current?.focus();
+    }
+  }, [matchedHorse]);
+
   const openMatches = () => setView("matches");
   const backToSwiping = () => {
     setView("swipe");
@@ -101,7 +114,10 @@ export default function App() {
   }, []);
 
   let announcement: string;
-  if (view === "matches") {
+  if (matchedHorse) {
+    // The modal dialog announces itself; the page behind it is inert.
+    announcement = "";
+  } else if (view === "matches") {
     announcement = `Tvoje shody: ${deck.matches.length}.`;
   } else if (horse) {
     announcement = `Právě koukáš na: ${horse.name}, ${horse.age}, ${horse.breed}.`;

@@ -5,25 +5,27 @@
  * radii and shadows are switched off so nothing else can sneak in.
  */
 @theme {
-  /* Colours: hay, carrot, blush (pink) and a warm brown ink */
+  /* Colours: hay, carrot, blush (pink) and a warm brown ink.
+   Contrast (WCAG AA): cream text on carrot-500/blush-500 and darker ≥ 4.5:1,
+   hay-600 and ink-500 text on cream/hay-50 ≥ 4.5:1, carrot-400 focus ring ≥ 3:1. */
   --color-*: initial;
   --color-cream: #fffcf5;
   --color-hay-50: #fff7e6;
   --color-hay-100: #fdebc4;
   --color-hay-200: #f8d88e;
   --color-hay-400: #e8b64a;
-  --color-hay-600: #a87a22;
+  --color-hay-600: #956c1e;
   --color-carrot-100: #ffe2cc;
-  --color-carrot-400: #ff9850;
-  --color-carrot-500: #f2742b;
-  --color-carrot-600: #d65a14;
+  --color-carrot-400: #ee6200;
+  --color-carrot-500: #c4500c;
+  --color-carrot-600: #a8440c;
   --color-blush-100: #ffe3e6;
   --color-blush-300: #ffacb8;
-  --color-blush-500: #f2607b;
-  --color-blush-600: #d8405e;
+  --color-blush-500: #d03a5c;
+  --color-blush-600: #b02a4a;
   --color-ink-900: #3d2414;
   --color-ink-700: #6b4630;
-  --color-ink-500: #96735b;
+  --color-ink-500: #896953;
 
   /* Fonts (loaded from Google Fonts in index.html) */
   --font-*: initial;
