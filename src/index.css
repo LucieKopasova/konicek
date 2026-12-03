@@ -27,9 +27,10 @@
   --color-ink-700: #6b4630;
   --color-ink-500: #896953;
 
-  /* Fonts (loaded from Google Fonts in index.html) */
+  /* Fonts (loaded from Google Fonts in index.html). The display font must cover
+     Czech carons (č ě ř š ž ů…): Bagel Fat One did not, Titan One does. */
   --font-*: initial;
-  --font-display: "Bagel Fat One", "Nunito", system-ui, sans-serif;
+  --font-display: "Titan One", "Nunito", system-ui, sans-serif;
   --font-body: "Nunito", system-ui, sans-serif;
 
   /* Radii */
