@@ -17,7 +17,10 @@ export type DeckHorse = {
 
 export type DecideResult = {
   state: DeckState;
-  /** True when this decision created a new match. */
+  /**
+   * True when this like is mutual, so "Je to shoda!" should pop up. Also true
+   * for a horse matched in an earlier round; the match list keeps it once.
+   */
   isMatch: boolean;
 };
 
@@ -39,9 +42,11 @@ export function decide(
   }
 
   const decisions = { ...state.decisions, [horse.id]: decision };
-  const isMatch =
-    decision === "like" && horse.likesYou && !state.matches.includes(horse.id);
-  const matches = isMatch ? [...state.matches, horse.id] : state.matches;
+  const isMatch = decision === "like" && horse.likesYou;
+  const matches =
+    isMatch && !state.matches.includes(horse.id)
+      ? [...state.matches, horse.id]
+      : state.matches;
 
   return { state: { decisions, matches }, isMatch };
 }

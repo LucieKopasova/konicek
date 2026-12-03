@@ -69,10 +69,12 @@ describe("decide", () => {
     expect(before).toEqual({ decisions: {}, matches: [] });
   });
 
-  it("does not duplicate a match kept from an earlier round", () => {
+  // Regression: after "Začít znovu" a ♥ for an already matched horse showed
+  // no "Je to shoda!" popup.
+  it("reports a match again in a new round without duplicating it", () => {
     const round1 = decide(createDeckState(), bara, "like").state;
     const { state, isMatch } = decide(restartDeck(round1), bara, "like");
-    expect(isMatch).toBe(false);
+    expect(isMatch).toBe(true);
     expect(state.matches).toEqual(["bara"]);
   });
 });

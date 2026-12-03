@@ -1,7 +1,11 @@
+import type { Ref } from "react";
+
 type DecisionButtonsProps = {
   horseName: string;
   onNope: () => void;
   onLike: () => void;
+  /** Lets App move focus to ♥ after the deck restarts. */
+  likeButtonRef?: Ref<HTMLButtonElement>;
 };
 
 const base =
@@ -13,6 +17,7 @@ export function DecisionButtons({
   horseName,
   onNope,
   onLike,
+  likeButtonRef,
 }: DecisionButtonsProps) {
   return (
     <div className="grid grid-cols-2 place-items-center pt-5 pb-6 short:pt-3 short:pb-4">
@@ -27,6 +32,7 @@ export function DecisionButtons({
       </button>
       <button
         type="button"
+        ref={likeButtonRef}
         onClick={onLike}
         aria-label={`Líbí se mi ${horseName}`}
         aria-keyshortcuts="ArrowRight"
