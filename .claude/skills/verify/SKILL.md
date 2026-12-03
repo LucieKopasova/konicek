@@ -12,7 +12,7 @@ description: How to run and drive the Koníček app in the built-in browser to v
   1. `npm run build` (rebuild after every change; preview serves `dist/`, no HMR)
   2. `preview_start` with name `konicek-preview` (defined in the parent
      `AI-jam/.claude/launch.json`; this session reads that file, not
-     `konicek/.claude/launch.json`) → http://localhost:4173
+     `konicek/.claude/launch.json`) → http://localhost:4173/konicek/ (the build uses base `/konicek/` for GitHub Pages; dev stays at `/`)
 - Mobile first: `resize_window` 375×812. Also check 375×600 (short phone) and
   1280×800 (desktop: content is a centred `max-w-md` column).
 - Single SVG: open `http://localhost:4173/kone/<id>.svg`.
